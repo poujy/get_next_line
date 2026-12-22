@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/20 12:01:23 by username         #+#    #+#              */
-/*   Updated: 2026/12/22 10:46:32 by username        ###   ########.fr        */
+/*   Updated: 2026/12/22 11:55:00 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,4 +85,21 @@ static char	*clean_stock(char *stock)
 
 char	*get_next_line(int fd)
 {
+	char		*line;
+	static char	*stock;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	stock = fill_stock(fd, stock);
+	if (stock == NULL)
+		return (NULL);
+	line = extract_line(stock);
+	if (line == NULL)
+	{
+		free(stock);
+		stock = NULL;
+		return (NULL);
+	}
+	stock = clean_stock(stock);
+	return (line);
 }
