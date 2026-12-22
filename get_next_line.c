@@ -6,7 +6,7 @@
 /*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 12:01:23 by username          #+#    #+#             */
-/*   Updated: 2026/11/26 10:08:07 by jquer            ###   ########.fr       */
+/*   Updated: 2026/11/27 14:53:39 by jquer            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,18 @@ static char	fill_stock(fd, s)
 {
 }
 
-static int	extract_line(s)
+char	*extract_line(char *stock)
 {
+	size_t	i;
+
+	if (stock == NULL)
+		return (NULL);
+	i = 0;
+	while ()
+		i++;
+	if ()
+		i++;
+	return (gnl_substr());
 }
 
 static int	clean_stock(s)

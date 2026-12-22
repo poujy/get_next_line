@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jquer <jquer@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 09:33:19 by username          #+#    #+#             */
-/*   Updated: 2026/11/26 16:18:44 by jquer            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   get_next_line_utils.c                             :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 09:33:19 by username         #+#    #+#              */
+/*   Updated: 2026/12/22 09:58:46 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,64 +39,59 @@ char	*gnl_substr(const char *s, size_t start, size_t len)
 {
 	size_t	n;
 	char	*res;
+	size_t	s_len;
 
+	s_len = gnl_strlen(s);
 	n = 0;
 	if (!s)
 		return (NULL);
-	if (start > gnl_strlen(s))
+	if (start >= s_len)
 		len = 0;
-	if ((gnl_strlen(s) - start) < len)
-		len = gnl_strlen(s) - start;
-	res = malloc((len + 1) * sizeof(char));
+	else if (len > s_len - start)
+		len = s_len - start;
+	res = malloc(len + 1);
 	if (res == NULL)
 		return (NULL);
 	while (n < len)
 	{
-		res[n] = s[start];
-		start++;
+		res[n] = s[start + n];
 		n++;
 	}
 	res[n] = '\0';
 	return (res);
 }
 
-static size_t	gnl_strlcat(char *dest, const char *src, size_t destsize)
+static size_t	copy(char *dst, char *src, size_t pos)
 {
-	size_t	dest_len;
-	size_t	src_len;
 	size_t	i;
 
-	dest_len = 0;
-	while (dest_len < destsize && dest[dest_len])
-		dest_len++;
-	src_len = 0;
-	while (src[src_len])
-		src_len++;
-	if (destsize == 0 || destsize <= dest_len)
-		return (destsize + src_len);
 	i = 0;
-	while (src[i] && dest_len + i < destsize - 1)
+	while (src && src[i] != '\0')
 	{
-		dest[dest_len + i] = src[i];
+		dst[pos + i] = src[i];
 		i++;
 	}
-	dest[dest_len + i] = '\0';
-	return (dest_len + src_len);
+	return (pos + i);
 }
 
-char	*gnl_strjoin(char const *s1, char const *s2)
+char	*gnl_strjoin(char *s1, char *s2)
 {
 	size_t	a;
 	size_t	b;
+	size_t	pos;
 	char	*res;
 
 	a = gnl_strlen(s1);
 	b = gnl_strlen(s2);
 	res = malloc((a + b) + 1);
-	res[0] = '\0';
-	gnl_strlcat(res, s1, a + b + 1);
-	gnl_strlcat(res, s2, a + b + 1);
 	if (res == NULL)
+	{
+		free(s1);
 		return (NULL);
+	}
+	pos = copy(res, s1, 0);
+	pos = copy(res, s2, pos);
+	res[pos] = '\0';
+	free(s1);
 	return (res);
 }
